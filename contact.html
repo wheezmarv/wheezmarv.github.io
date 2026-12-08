@@ -144,6 +144,17 @@ footer{position:relative;z-index:2;padding:20px 48px 27px;display:flex;justify-c
 @media(prefers-reduced-motion:reduce){
  .project,.contact-card{animation:none}
 }
+
+/* Stronger shared navigation glow on every main portfolio page */
+@keyframes navPulse{0%,100%{box-shadow:0 0 8px rgba(255,212,59,.22),0 0 17px rgba(255,70,90,.14),inset 0 1px 0 rgba(255,255,255,.16)}50%{box-shadow:0 0 16px rgba(255,212,59,.5),0 0 29px rgba(255,70,90,.25),inset 0 1px 0 rgba(255,255,255,.25)}}
+.nav-link{position:relative;border-color:rgba(255,212,59,.48)!important;box-shadow:0 0 9px rgba(255,212,59,.2),0 0 20px rgba(255,70,90,.12);animation:navPulse 2.8s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.nav-link:hover{transform:translateY(-3px);background:rgba(255,255,255,.23)!important;border-color:rgba(255,212,59,.9)!important;box-shadow:0 0 17px rgba(255,212,59,.7),0 0 34px rgba(255,70,90,.28)}
+.nav-link.active{border-color:#FFF0A3!important;box-shadow:0 0 13px rgba(255,212,59,.48),0 0 27px rgba(255,70,90,.18)}
+.brand-mark{filter:drop-shadow(0 0 5px rgba(255,212,59,.7)) drop-shadow(0 0 12px rgba(255,212,59,.38))}
+.menu-toggle,.icon-btn{border-color:rgba(255,212,59,.62);box-shadow:0 0 10px rgba(255,212,59,.25),0 0 20px rgba(255,70,90,.16);animation:navPulse 2.8s ease-in-out infinite}
+.menu-toggle:hover,.icon-btn:hover{box-shadow:0 0 18px rgba(255,212,59,.7),0 0 34px rgba(255,70,90,.28);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.nav-link,.menu-toggle,.icon-btn{animation:none}.nav-link:hover,.menu-toggle:hover,.icon-btn:hover{transform:none}}
+
 </style></head><body><div class="frame"><header>
 <nav class="nav" aria-label="Main navigation">
 <div class="nav-left"><div class="avatar-mini" aria-label="Marvellous initials">M</div><a class="nav-link pill glass" href="index.html">HOME</a></div>
