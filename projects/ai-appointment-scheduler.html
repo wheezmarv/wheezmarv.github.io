@@ -54,7 +54,19 @@ a:focus-visible{outline:2px solid #FFF0A3;outline-offset:4px;box-shadow:0 0 0 5p
 .tool-fallback[hidden]{display:none!important}
 .tool-fallback:not([hidden]){display:inline-grid;place-items:center}
 .tool-chip{min-height:36px}
-</style></head><body><div class="frame"><header><nav><a class="brand" href="../index.html"><b>✦</b> WHEEZARD</a><div class="navlinks"><a href="../index.html">HOME</a><a href="../projects.html">PROJECTS</a><a href="../skills.html">SKILLS</a><a href="../contact.html">CONTACT</a></div></nav></header><main>
+
+/* Gentle, lighter visual-beep pulse across case-study glow elements */
+@keyframes glowBeep{
+  0%,100%{filter:brightness(1.04);box-shadow:0 0 7px rgba(255,235,160,.20),0 0 14px rgba(255,255,255,.08)}
+  50%{filter:brightness(1.23);box-shadow:0 0 12px rgba(255,238,180,.48),0 0 23px rgba(255,255,255,.18),0 0 30px rgba(255,130,145,.12)}
+}
+.navlinks a,.button,.panel,.panel h2,.panel h3,.tags span,.tool-chip,.tool-mark,.status,.note,.tool-logo{
+ animation:glowBeep 2.35s ease-in-out infinite!important;
+}
+.panel:nth-child(2n),.tags span:nth-child(2n),.navlinks a:nth-child(2n){animation-delay:.4s!important}
+@media(prefers-reduced-motion:reduce){.navlinks a,.button,.panel,.panel h2,.panel h3,.tags span,.tool-chip,.tool-mark,.status,.note,.tool-logo{animation:none!important}}
+
+</style></head><body><div class="frame"><header><nav><a class="brand" href="../index.html"><b>✦</b> WHEEZARD</a><div class="navlinks"><a href="../about.html">ABOUT</a><a href="../index.html">HOME</a><a href="../projects.html">PROJECTS</a><a href="../skills.html">SKILLS</a><a href="../contact.html">CONTACT</a></div></nav></header><main>
 <section class="hero"><span class="eyebrow">CASE STUDY · N8N · AI APPOINTMENT AUTOMATION</span><h1>AI Appointment Scheduler</h1><p class="lead">An n8n booking workflow that interprets free-text appointment requests with an LLM, checks Google Calendar availability, creates events for available slots, and emails confirmations or alternative times. Companion workflows send reminders and report workflow errors.</p><div class="actions"><a class="button primary" href="https://github.com/wheezmarv/AI-Appointment-Scheduler-n8n-" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB ↗</a><a class="button" href="../projects.html">BACK TO PROJECTS</a></div><span class="status">Three workflow exports and test assets documented</span></section>
 <div class="grid">
 <section class="panel"><h2>The problem</h2><p>Appointment requests often arrive as informal messages rather than structured booking forms. Staff may need to clarify missing details, check calendars manually, suggest alternatives and remember to send reminders.</p></section>
