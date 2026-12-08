@@ -148,14 +148,27 @@ footer{position:relative;z-index:2;padding:20px 48px 27px;display:flex;justify-c
 .menu-toggle:hover,.icon-btn:hover{box-shadow:0 0 18px rgba(255,212,59,.7),0 0 34px rgba(255,70,90,.28);transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.nav-link,.menu-toggle,.icon-btn{animation:none}.nav-link:hover,.menu-toggle:hover,.icon-btn:hover{transform:none}}
 
+
+/* Gentle, lighter visual-beep pulse for every glowing portfolio element */
+@keyframes glowBeep{
+  0%,100%{filter:brightness(1.04);box-shadow:0 0 7px rgba(255,231,133,.20),0 0 14px rgba(255,255,255,.08)}
+  50%{filter:brightness(1.24);box-shadow:0 0 12px rgba(255,235,160,.48),0 0 23px rgba(255,255,255,.20),0 0 32px rgba(255,130,145,.12)}
+}
+.nav-link,.menu-toggle,.icon-btn,.primary,.watch-label,.play,.go,.project,.skill-item,.contact-card,.contact-icon,.skill-logo,.skill-fallback,.contact-note,.contact-links a,.feature-card,.info-card,.skill-group,.thumb,.arrow-circle,.check,.contact-panel,.skill-tags span{
+ animation:glowBeep 2.35s ease-in-out infinite!important;
+}
+.nav-link:nth-child(2n),.project:nth-child(2n),.skill-item:nth-child(2n),.contact-card:nth-child(2n),.info-card:nth-child(2n){animation-delay:.42s!important}
+.primary,.watch-label,.play,.go,.nav-link,.menu-toggle,.icon-btn{border-color:rgba(255,238,177,.78)}
+@media(prefers-reduced-motion:reduce){.nav-link,.menu-toggle,.icon-btn,.primary,.watch-label,.play,.go,.project,.skill-item,.contact-card,.contact-icon,.skill-logo,.skill-fallback,.contact-note,.contact-links a,.feature-card,.info-card,.skill-group,.thumb,.arrow-circle,.check,.contact-panel,.skill-tags span{animation:none!important}}
+
 </style></head><body><div class="frame"><header>
  <nav class="nav" aria-label="Main navigation">
   <div class="nav-left"><div class="avatar-mini" aria-label="Marvellous initials">M</div><a class="nav-link pill glass" href="index.html">HOME</a></div>
   <a class="brand" href="index.html"><span class="brand-mark">✦</span> wheezard</a>
-  <div class="nav-right"><a class="nav-link pill active" href="projects.html">PROJECTS</a><a class="nav-link pill glass" href="skills.html">SKILLS</a><a class="nav-link pill glass" href="contact.html">CONTACT</a></div>
+  <div class="nav-right"><a class="nav-link pill active" href="projects.html">PROJECTS</a><a class="nav-link pill glass" href="skills.html">SKILLS</a><a class="nav-link pill glass" href="contact.html">CONTACT</a><a class="nav-link pill glass" href="about.html">ABOUT</a></div>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
  </nav>
- <div class="nav-links-mobile glass" id="mobileNav"><a href="index.html">HOME</a><a href="projects.html">PROJECTS</a><a href="skills.html">SKILLS</a><a href="contact.html">CONTACT</a></div>
+ <div class="nav-links-mobile glass" id="mobileNav"><a href="about.html">ABOUT</a><a href="index.html">HOME</a><a href="projects.html">PROJECTS</a><a href="skills.html">SKILLS</a><a href="contact.html">CONTACT</a></div>
 </header><main><section class="page-hero"><span class="kicker">SELECTED WORK</span><h1>PROJECTS THAT SOLVE REAL PROBLEMS.</h1><p>Explore selected AI, machine learning, workflow automation and software projects. Each case study explains the problem, solution approach, tools and intended impact.</p></section><section class="page-content"><div class="content-inner"><div class="projects">
 <article class="project glass reveal"><span class="tag">CASE STUDY 01 · N8N · AI LEAD OPERATIONS</span><h3>AI Lead Qualification & Follow-up System</h3>
 <p><strong>Problem:</strong> Enquiries can arrive at different times and require manual review, sorting, and follow-up. Slow responses can mean missed opportunities.</p>
