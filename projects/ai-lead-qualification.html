@@ -54,7 +54,19 @@ a:focus-visible{outline:2px solid #FFF0A3;outline-offset:4px;box-shadow:0 0 0 5p
 .tool-fallback[hidden]{display:none!important}
 .tool-fallback:not([hidden]){display:inline-grid;place-items:center}
 .tool-chip{min-height:36px}
-</style></head><body><div class="frame"><header><nav><a class="brand" href="../index.html"><b>✦</b> WHEEZARD</a><div class="navlinks"><a href="../index.html">HOME</a><a href="../projects.html">PROJECTS</a><a href="../skills.html">SKILLS</a><a href="../contact.html">CONTACT</a></div></nav></header><main>
+
+/* Gentle, lighter visual-beep pulse across case-study glow elements */
+@keyframes glowBeep{
+  0%,100%{filter:brightness(1.04);box-shadow:0 0 7px rgba(255,235,160,.20),0 0 14px rgba(255,255,255,.08)}
+  50%{filter:brightness(1.23);box-shadow:0 0 12px rgba(255,238,180,.48),0 0 23px rgba(255,255,255,.18),0 0 30px rgba(255,130,145,.12)}
+}
+.navlinks a,.button,.panel,.panel h2,.panel h3,.tags span,.tool-chip,.tool-mark,.status,.note,.tool-logo{
+ animation:glowBeep 2.35s ease-in-out infinite!important;
+}
+.panel:nth-child(2n),.tags span:nth-child(2n),.navlinks a:nth-child(2n){animation-delay:.4s!important}
+@media(prefers-reduced-motion:reduce){.navlinks a,.button,.panel,.panel h2,.panel h3,.tags span,.tool-chip,.tool-mark,.status,.note,.tool-logo{animation:none!important}}
+
+</style></head><body><div class="frame"><header><nav><a class="brand" href="../index.html"><b>✦</b> WHEEZARD</a><div class="navlinks"><a href="../about.html">ABOUT</a><a href="../index.html">HOME</a><a href="../projects.html">PROJECTS</a><a href="../skills.html">SKILLS</a><a href="../contact.html">CONTACT</a></div></nav></header><main>
 <section class="hero"><span class="eyebrow">CASE STUDY · N8N · AI LEAD OPERATIONS</span><h1>AI Lead Qualification & Follow-up System</h1><p class="lead">An n8n workflow that receives website enquiries, uses Google Gemini to summarise intent and draft a personalised reply, applies transparent rule-based lead scoring, records the enquiry in Google Sheets, and routes follow-up actions by lead tier.</p><div class="actions"><a class="button primary" href="https://github.com/wheezmarv/AI-Lead-Qualification-Follow-up-System-n8n-" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB ↗</a><a class="button" href="../projects.html">BACK TO PROJECTS</a></div><span class="status">Workflow export and sample test data documented</span></section>
 <div class="grid">
 <section class="panel"><h2>The problem</h2><p>Businesses receive enquiries with different levels of detail, urgency and buying intent. Manually reviewing every message, deciding which leads need immediate attention, and writing follow-ups can slow response and make the pipeline harder to manage.</p></section>
